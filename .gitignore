@@ -1,0 +1,3 @@
+# Sauvegardes pre-migration UEFI/TPM
+*.bak-bios
+*.bak
