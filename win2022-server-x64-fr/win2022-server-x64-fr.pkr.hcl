@@ -109,6 +109,7 @@ source "proxmox-iso" "win2022-server-x64-fr" {
   cpu_type        = "host"
   scsi_controller = "virtio-scsi-single"
   bios            = "ovmf"
+  machine         = "q35"
   efi_config {
     efi_storage_pool  = "${var.proxmox_storage_pool}"
     efi_type          = "4m"
@@ -118,6 +119,15 @@ source "proxmox-iso" "win2022-server-x64-fr" {
     tpm_storage_pool = "${var.proxmox_storage_pool}"
     tpm_version      = "v2.0"
   }
+  boot_iso {
+    type             = "sata"
+    iso_url          = "${var.iso_url}"
+    iso_checksum     = "${var.iso_checksum}"
+    iso_storage_pool = "${var.iso_storage_pool}"
+    unmount          = true
+  }
+  boot_wait    = "3s"
+  boot_command = ["<enter><wait1><enter><wait1><enter><wait1><enter><wait1><enter><wait1><enter><wait1><enter><wait1><enter><wait1><enter><wait1><enter>"]
   disks {
     disk_size    = "${var.vm_disk_size}"
     format       = "${var.proxmox_storage_format}"
@@ -128,9 +138,6 @@ source "proxmox-iso" "win2022-server-x64-fr" {
   }
   pool                     = "${var.proxmox_pool}"
   insecure_skip_tls_verify = "${var.proxmox_skip_tls_verify}"
-  iso_checksum             = "${var.iso_checksum}"
-  iso_url                  = "${var.iso_url}"
-  iso_storage_pool         = "${var.iso_storage_pool}"
   memory                   = "${var.vm_memory}"
   network_adapters {
     bridge = "${var.ludus_nat_interface}"
@@ -147,7 +154,6 @@ source "proxmox-iso" "win2022-server-x64-fr" {
   winrm_password       = "${var.winrm_password}"
   winrm_use_ssl        = true
   winrm_username       = "${var.winrm_username}"
-  unmount_iso          = true
   winrm_timeout        = "6h"  // Sometimes the boot and/or updates can be really really slow
   task_timeout         = "20m" // On slow disks the imgcopy operation takes > 1m
 }
